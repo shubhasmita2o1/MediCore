@@ -1,0 +1,122 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --font-scale: 1;
+  --gov-navy: #0b3b78;
+  --gov-navy-hover: #124a92;
+  --gov-navy-deep: #0b1941;
+  --gov-navy-frame: #1f3f70;
+  --gov-gold: #f7a800;
+  --gov-gold-cta: #ffd700;
+  --gov-link: #0056a6;
+  --gov-footer-link: #1a5fb4;
+}
+
+* { box-sizing: border-box; }
+html {
+  scroll-behavior: smooth;
+  font-size: calc(16px * var(--font-scale));
+}
+html, body { min-height: 100%; }
+body {
+  margin: 0;
+  background: #ffffff;
+  color: #111827;
+  font-family: "Noto Sans", "Segoe UI", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+::selection { background: #dbeafe; color: #0b3b78; }
+
+/* Government portal marquee animations */
+@keyframes gov-marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.gov-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: gov-marquee 34s linear infinite;
+}
+
+.gov-marquee-track.is-paused {
+  animation-play-state: paused;
+}
+
+.gov-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+.gov-header-marquee {
+  display: flex;
+  width: max-content;
+  animation: gov-marquee 26s linear infinite;
+}
+
+.gov-header-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Custom thin scrollbars inside Useful Information cards */
+.gov-card-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+.gov-card-scroll::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+.gov-card-scroll::-webkit-scrollbar-thumb {
+  background: #94a3b8;
+  border-radius: 9999px;
+}
+.gov-card-scroll::-webkit-scrollbar-thumb:hover {
+  background: #0b3b78;
+}
+
+/* Accessibility Drawer active modes */
+.a11y-dark-contrast {
+  background-color: #000000 !important;
+  color: #ffff00 !important;
+}
+.a11y-dark-contrast header,
+.a11y-dark-contrast main,
+.a11y-dark-contrast section,
+.a11y-dark-contrast footer,
+.a11y-dark-contrast div,
+.a11y-dark-contrast article {
+  background-color: #000000 !important;
+  color: #ffff00 !important;
+  border-color: #ffff00 !important;
+}
+.a11y-dark-contrast a,
+.a11y-dark-contrast button {
+  color: #00ffff !important;
+}
+
+.a11y-invert {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+.a11y-saturate {
+  filter: saturate(2);
+}
+
+.a11y-highlight-links a {
+  background-color: #fef08a !important;
+  color: #0b1941 !important;
+  text-decoration: underline !important;
+  outline: 2px solid #0b3b78 !important;
+  outline-offset: 1px;
+}
+
+.a11y-hide-images img,
+.a11y-hide-images .gov-decor-photo {
+  visibility: hidden !important;
+}
+
+@keyframes medicore-spin { to { transform: rotate(360deg); } }
